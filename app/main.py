@@ -4,6 +4,7 @@ from fastapi import Depends, FastAPI
 from app.core import config
 from app.routers.auth import router as auth_router
 from app.routers.agency import router as agency_router
+from app.routers.project import router as project_router
 app = FastAPI()
 
 
@@ -21,3 +22,4 @@ async def info(settings: Annotated[config.Settings, Depends(get_settings)]):
 app.include_router(auth_router, prefix="/auth")
 app.include_router(agency_router, prefix="/agency")
 
+app.include_router(project_router, prefix="/project")
