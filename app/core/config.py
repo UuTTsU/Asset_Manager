@@ -1,3 +1,5 @@
+from urllib.parse import quote_plus
+
 from pydantic import computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -20,6 +22,15 @@ class Settings(BaseSettings):
     mongo_host: str
     mongo_port: int
 
+    @computed_field
+    @property
+    def mongo_uri(self) -> str:
+        user = quote_plus(self.mongo_user)
+        password = quote_plus(self.mongo_password)
+        return (
+            f"mongodb://{user}:{password}@{self.mongo_host}:{self.mongo_port}/"
+            f"{self.mongo_db}?authSource=admin"
+        )
 
 
     #minIO validation
