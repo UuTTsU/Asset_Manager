@@ -67,6 +67,7 @@ markdown-it-py==4.2.0
 MarkupSafe==3.0.4
 matplotlib==3.11.2
 mdurl==0.1.2
+minio==7.2.20
 more-itertools==11.2.1
 mpldatacursor==0.7.1
 msgpack==1.2.4
@@ -97,6 +98,7 @@ publib==0.4.0
 pwdlib==0.4.2
 py-cpuinfo==9.0.0
 pycparser==3.12
+pycryptodome==4.6.0
 pydantic==2.14.2
 pydantic-extra-types==2.11.1
 pydantic-settings==2.16.2

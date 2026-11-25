@@ -3,7 +3,7 @@ from bson import ObjectId
 import pytest
 
 from app.core.config import Settings
-from app.managers.database import MongoManager
+from app.managers.mongodb_manager import MongoManager
 
 
 @pytest.fixture
@@ -24,7 +24,7 @@ def mock_collection():
 
 @pytest.fixture
 def manager(test_settings: Settings, mock_collection: MagicMock) -> MongoManager:
-    with patch("app.managers.database.MongoClient") as mock_client_cls:
+    with patch("app.managers.mongodb_manager.py.MongoClient") as mock_client_cls:
         mock_client = MagicMock()
         mock_db = MagicMock()
         mock_db.__getitem__.return_value = mock_collection

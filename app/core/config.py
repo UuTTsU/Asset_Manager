@@ -36,6 +36,11 @@ class Settings(BaseSettings):
     #minIO validation
     minio_root_user: str
     minio_root_password: str
+    minio_port: int
+    minio_host: str
+
+
+
 
     #Redis
     redis_password: str
