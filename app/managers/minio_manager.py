@@ -2,6 +2,7 @@ from datetime import timedelta
 from typing import BinaryIO
 from app.core.config import Settings
 from minio import Minio, S3Error
+from app.managers.image_transformation import ImageTransformations
 
 
 
@@ -14,6 +15,13 @@ class MinioManager:
             secret_key=settings.minio_root_password,
             secure=False,
         )
+        self._operations = {
+            "base": ImageTransformations.base,
+            "landscape": ImageTransformations.landscape,
+            "square": ImageTransformations.square,
+            "vertical": ImageTransformations.vertical,
+            "portrait": ImageTransformations.portrait,
+        }
 
     def _ensure_bucket(self, bucket_name: str) -> None:
         if self._client.bucket_exists(bucket_name):
@@ -41,6 +49,30 @@ class MinioManager:
             content_type=content_type,
         )
         return object_name
+
+    def upload_image_formats(
+                     self,
+                     bucket_name: str,
+                     asset_id: int|str,
+                     data: BinaryIO,
+                     content_type: str
+
+                     ) -> list[str]:
+        stored_names = []
+        for format_name, transform in self._operations.items():
+            result = transform(data)
+            object_name = f"{asset_id}/{format_name}"
+            self.upload(
+                bucket_name=bucket_name,
+                object_name=object_name,
+                data=result,
+                length=result.getbuffer().nbytes,
+                content_type=content_type,
+            )
+            stored_names.append(object_name)
+        return stored_names
+
+
 
     def delete(self, bucket_name: str, object_name: str) -> bool:
         if not self.exists(bucket_name, object_name):
