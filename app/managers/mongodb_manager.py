@@ -38,3 +38,13 @@ class MongoManager():
             return False
         return self._db[collection].count_documents({"_id": ObjectId(doc_id)}, limit=1) > 0
 
+    def find(self, collection: str, query: dict) -> list[dict]:
+        """Return every document matching the query, without Mongo's _id."""
+        return list(self._db[collection].find(query, {"_id": 0}))
+
+
+
+settings = Settings()
+_mongo_manager = MongoManager(settings)
+def get_mongo_manager() -> MongoManager:
+    return _mongo_manager

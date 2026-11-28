@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     minio_root_password: str
     minio_port: int
     minio_host: str
+    minio_public_endpoint: str
+    minio_secret_key: str
+    minio_access_token_expire_days: int
 
 
 

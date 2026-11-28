@@ -15,6 +15,13 @@ class MinioManager:
             secret_key=settings.minio_root_password,
             secure=False,
         )
+        self._public_client = Minio(
+            endpoint=settings.minio_public_endpoint,
+            access_key=settings.minio_root_user,
+            secret_key=settings.minio_root_password,
+            secure=False,
+            region="us-east-1",
+        )
         self._operations = {
             "base": ImageTransformations.base,
             "landscape": ImageTransformations.landscape,
@@ -95,7 +102,7 @@ class MinioManager:
             raise
 
     def get_url(self, bucket_name: str, object_name: str, expires_seconds: int = 3600) -> str:
-        return self._client.presigned_get_object(
+        return self._public_client.presigned_get_object(
             bucket_name=bucket_name,
             object_name=object_name,
             expires=timedelta(seconds=expires_seconds),

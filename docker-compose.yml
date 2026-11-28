@@ -3,6 +3,7 @@ volumes:
     mongodb_data:
     data1:
     redis_data:
+    redisinsight_data:
 
 #minio settings config that will be same to every minio container
 x-minio-common: &minio-common
@@ -82,20 +83,33 @@ services:
     volumes:
       - redis_data:/data
 
+# redis UI
+
+  redisinsight:
+    image: redis/redisinsight:latest
+    container_name: asset_redisinsight
+    restart: unless-stopped
+    ports:
+      - "5540:5540"
+    volumes:
+      - redisinsight_data:/data
+    depends_on:
+      - redis
 
 
-#Celery worker service (currently out)
-#  celery_worker:
-#    build: .
-#    container_name: assets-celery
-#    env_file:
-#      - .env
-#    volumes:
-#        - .:/app
-#    depends_on:
-#      - postgres
-#      - redis
-#    command: celery -A application.taskapp worker -l INFO
+#Celery worker service
+  celery_worker:
+    build: .
+    container_name: assets-celery
+    env_file:
+      - .env
+    volumes:
+      - ./app:/code/app
+      - ./alembic:/code/alembic
+    depends_on:
+      - postgres
+      - redis
+    command: celery -A app.core.celery_app worker -l info
 
 
 
